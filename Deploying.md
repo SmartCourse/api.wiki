@@ -1,13 +1,12 @@
 Deploy procedure for master releases
 
 ```sh
-git checkout dev
-git fetch && git pull origin dev
-git checkout master
-git pull origin master
-git reset --hard dev 
-git tag [TAG]
-git push origin master --force --tags
+git checkout dev && git pull origin dev
+npm version [major,minor,patch]
+git checkout master && git pull origin master
+git reset --hard origin/dev 
+git push origin master --tags && git push
+git checkout dev && git push
 ```
 
 How it works:
